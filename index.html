@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio | Diego Pessoa - Product Owner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Diego de Souza Pessoa</h1>
+    <p>Product Owner Sênior • Scrum Master • PSPO</p>
+    <div class="badge">Framework Scrum & Product Ownership</div> <img src="https://scrumorg-website-prod.s3.amazonaws.com/drupal/inline-images/2021-08/pspo1.png" alt="PSPO I" style="height:50px; margin-left:10px; display:inline-block; vertical-align:middle;">
+    <p style="margin-top:10px; line-height:1.5; color:#334155;"><strong>Resumo Profissional:</strong> Com mais de 6 anos de atuação como Product Owner, certificado PSPO pela Scrum.org, especialista em Backlog do Produto, Priorização e Roadmap. 
+Experiência sólida em Gestão de Projetos, Levantamento de Requisitos, UX, facilitação de cerimônias ágeis e liderança de times em empresas de grande porte (Banco Santander, Mercedes-Benz, HP) e startups. 
+Atuação como Product Owner Sênior em ambientes complexos, sempre com foco em maximizar valor de negócio e entregar resultados mensuráveis.
+</p>
+  </header>
+
+  <section>
+    <h2>1) Métricas & Analytics</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Sprint Burndown</h3>
+        <canvas id="burndownChart" class="chart-box"></canvas>
+      </div>
+      <div class="card">
+        <h3>Velocity Report</h3>
+        <canvas id="velocityChart" class="chart-box"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h3>KPIs de Produto</h3>
+      <ul id="kpis"></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>2) User Stories & Backlog</h2>
+    <div class="card">
+      <a href="data/backlog.csv" download>📥 Download backlog.csv</a>
+    </div>
+    <div class="card">
+      <a href="data/dod-dor.md" download>📥 Download DoD/DoR</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>3) Planejamento & Roadmap</h2>
+    <div class="grid grid-2">
+      <div class="card"><a href="data/roadmap.csv" download>📥 Roadmap.csv</a></div>
+      <div class="card"><a href="data/releases.csv" download>📥 Releases.csv</a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4) Artefatos Scrum Master</h2>
+    <div class="grid grid-2">
+      <div class="card"><a href="data/retrospectiva.md" download>📥 Retrospectiva</a></div>
+      <div class="card"><a href="data/impediments.csv" download>📥 Impediments</a></div>
+      <div class="card"><a href="data/team-health.csv" download>📥 Team Health</a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5) UX & Design</h2>
+    <div class="grid grid-2">
+      <div class="card"><a href="data/personas.json" download>📥 Personas</a></div>
+      <div class="card"><a href="data/journey.md" download>📥 User Journey</a></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card"><img src="artifacts/wireframe-dashboard.svg" alt="Wireframe" width="100%"></div>
+      <div class="card"><img src="artifacts/persona-camila.svg" alt="Persona" width="100%"></div>
+    </div>
+  </section>
+
+  <section>
+  <h2>Experiência Profissional</h2>
+  <div style="border-left:3px solid #2563eb; padding-left:15px; margin:20px 0;">
+    <p><strong>2025</strong> — Adseleto • Product Owner Sênior</p>
+    <p><strong>2024</strong> — KodeGênius • Product Owner Sênior</p>
+    <p><strong>2023-2024</strong> — Zoom Educação • Product Owner Pleno</p>
+    <p><strong>2023</strong> — Digistarts Banco Mercedes-Benz • Product Owner</p>
+    <p><strong>2021-2022</strong> — RSI/Keeggo Banco Santander • Product Owner</p>
+    <p><strong>2018-2020</strong> — IT Universe • Product Owner Pleno</p>
+    <p><strong>2016-2018</strong> — HP Hewlett-Packard • Product Owner</p>
+  </div>
+</section>
+
+  <footer>
+    © 2025 Diego Pessoa — Portfólio de Product Ownership & Scrum Mastery
+  </footer>
+
+<script>
+// Dados fictícios
+const velocity = [
+  {sprint: 'S1', planned: 30, done: 25},
+  {sprint: 'S2', planned: 28, done: 22},
+  {sprint: 'S3', planned: 26, done: 24},
+  {sprint: 'S4', planned: 32, done: 29},
+  {sprint: 'S5', planned: 27, done: 23},
+  {sprint: 'S6', planned: 30, done: 28},
+];
+const burndown = [30, 25, 20, 15, 12, 8, 5, 2, 1, 0];
+const kpis = {
+  "Activation Rate": "62%",
+  "Retention D30": "41%",
+  "NPS": "47",
+  "Lead Time (dias)": "6.5",
+  "Cycle Time (dias)": "2.8",
+  "Defect Escape": "7%",
+  "Feature Success": "72%"
+};
+// Render KPIs
+const kpisEl = document.getElementById('kpis');
+Object.entries(kpis).forEach(([k,v])=>{
+  const li = document.createElement('li');
+  li.textContent = k + ": " + v;
+  kpisEl.appendChild(li);
+});
+// Chart Velocity
+new Chart(document.getElementById('velocityChart'), {
+  type: 'bar',
+  data: {
+    labels: velocity.map(v=>v.sprint),
+    datasets: [
+      {label:'Planned', data: velocity.map(v=>v.planned), backgroundColor:'#93c5fd'},
+      {label:'Done', data: velocity.map(v=>v.done), backgroundColor:'#2563eb'}
+    ]
+  },
+  options: { responsive:true, plugins:{legend:{position:'bottom'}} }
+});
+// Chart Burndown
+new Chart(document.getElementById('burndownChart'), {
+  type: 'line',
+  data: {
+    labels: Array.from({length:10},(_,i)=>`Dia ${i+1}`),
+    datasets: [{label:'Remaining', data: burndown, borderColor:'#ef4444'}]
+  },
+  options: { responsive:true, plugins:{legend:{position:'bottom'}} }
+});
+</script>
+</body>
+</html>
